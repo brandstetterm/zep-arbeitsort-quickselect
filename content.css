@@ -1,0 +1,119 @@
+/* ZEP Arbeitsort Quick Select – angelehnt an die ZEP-Farbwelt */
+.zqs {
+  --zqs-primary: #24518f;
+  --zqs-primary-dark: #1b3f70;
+  --zqs-track: #eef2f8;
+  --zqs-border: #ccd5e2;
+  --zqs-text: #24518f;
+  --zqs-muted: #5f6f86;
+  --zqs-ease: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 3px;
+  margin: 0 0 6px;
+  background: var(--zqs-track);
+  border: 1px solid var(--zqs-border);
+  border-radius: 8px;
+  font: inherit;
+  user-select: none;
+  isolation: isolate;
+}
+
+.zqs__indicator {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: var(--zqs-w, 0px);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #2c5ea3 0%, var(--zqs-primary) 100%);
+  box-shadow: 0 1px 2px rgba(20, 45, 85, 0.25), 0 4px 10px -2px rgba(36, 81, 143, 0.35);
+  transform: translateX(var(--zqs-x, 3px));
+  transition: transform 0.42s var(--zqs-ease), width 0.42s var(--zqs-ease), opacity 0.2s ease;
+}
+.zqs[data-active="none"] .zqs__indicator,
+.zqs:not(.zqs--ready) .zqs__indicator { opacity: 0; transition: none; }
+
+.zqs__btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--zqs-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.2s ease;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.zqs__btn:hover:not([aria-checked="true"]) { background: rgba(36, 81, 143, 0.08); }
+.zqs__btn:focus-visible { outline: 2px solid #6b9be0; outline-offset: 1px; }
+.zqs__btn[aria-checked="true"] { color: #fff; }
+
+.zqs__label { overflow: hidden; text-overflow: ellipsis; }
+
+.zqs__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--zqs-ease);
+}
+.zqs__btn[aria-checked="true"] .zqs__icon { animation: zqs-pop 0.5s var(--zqs-ease); }
+.zqs__btn:hover .zqs__icon { transform: translateY(-1px); }
+
+/* Schmale Felder (ZEP ~270px): Icon nur am aktiven Segment */
+.zqs--compact .zqs__btn { padding: 0 6px; gap: 5px; }
+.zqs--compact .zqs__btn:not([aria-checked="true"]) .zqs__icon { display: none; }
+
+@keyframes zqs-pop {
+  0% { transform: scale(0.6) rotate(-12deg); }
+  60% { transform: scale(1.18) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Ripple beim Klick */
+.zqs__ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: zqs-ripple 0.55s ease-out forwards;
+}
+@keyframes zqs-ripple { to { transform: scale(2.6); opacity: 0; } }
+
+/* Original-Select: weich ein-/ausklappen */
+.zqs-managed {
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
+  max-height: 80px;
+}
+.zqs-managed.zqs-hidden {
+  max-height: 0 !important;
+  opacity: 0;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zqs__indicator, .zqs__btn, .zqs__icon, .zqs-managed { transition: none !important; }
+  .zqs__btn[aria-checked="true"] .zqs__icon, .zqs__ripple { animation: none !important; }
+}
