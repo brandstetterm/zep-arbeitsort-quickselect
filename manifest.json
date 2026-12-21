@@ -1,8 +1,15 @@
 {
   "manifest_version": 3,
   "name": "ZEP Arbeitsort Quick Select",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Ersetzt das Arbeitsort-Dropdown in ZEP durch einen animierten Quick-Select: Büro · Home Office · Sonstiges.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "homepage_url": "https://github.com/brandstetterm/zep-arbeitsort-quickselect",
   "host_permissions": [
     "https://*.zep-online.de/*",
     "https://zep-online.de/*",
@@ -15,8 +22,12 @@
         "https://zep-online.de/*",
         "https://*.zep.de/*"
       ],
-      "js": ["content.js"],
-      "css": ["content.css"],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     }
@@ -26,7 +37,9 @@
       "id": "zep-arbeitsort-quickselect@local",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }

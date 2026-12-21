@@ -1,4 +1,6 @@
 .DS_Store
 *.zip
 *.xpi
+dist/
 web-ext-artifacts/
+.playwright-mcp/
